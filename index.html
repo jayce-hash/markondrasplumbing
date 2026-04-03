@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mark Ondras Plumbing — Irving & Colleyville, TX</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lora:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #111008;
+  --paper: #f4f0e6;
+  --rust: #b83a14;
+  --rust-pale: #f5ddd6;
+  --warm-mid: #7a6e5f;
+  --rule: rgba(17,16,8,0.15);
+  --rule-heavy: rgba(17,16,8,0.35);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Lora', serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── MASTHEAD ── */
+.masthead {
+  border-bottom: 3px double var(--rule-heavy);
+  padding: 0.6rem 0 0;
+}
+.masthead-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3rem;
+  border-bottom: 1px solid var(--rule-heavy);
+  padding-bottom: 0.5rem;
+}
+.masthead-dateline {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--warm-mid);
+  letter-spacing: 0.04em;
+}
+.masthead-nav {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+.masthead-nav a {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+}
+.masthead-nav a:hover { color: var(--rust); }
+.masthead-title-row {
+  text-align: center;
+  padding: 1.2rem 3rem 0.8rem;
+  border-bottom: 1px solid var(--rule-heavy);
+  position: relative;
+}
+.masthead-kicker {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rust);
+  display: block;
+  margin-bottom: 0.3rem;
+}
+.masthead-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(4rem, 10vw, 8rem);
+  letter-spacing: 0.03em;
+  line-height: 0.88;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+.masthead-sub {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--warm-mid);
+  letter-spacing: 0.08em;
+  margin-top: 0.6rem;
+}
+.masthead-rule-bar {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.35rem 3rem;
+  display: flex;
+  gap: 2.5rem;
+  overflow: hidden;
+}
+.rule-bar-item::before { content: "— "; }
+
+/* ── LAYOUT GRID ── */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 3px 2fr 3px 1fr;
+  min-height: 100vh;
+}
+.col-divider {
+  background: var(--rule-heavy);
+  width: 1px;
+  margin: 0 auto;
+}
+.col { padding: 2.5rem 2rem; }
+.col-left { padding: 2.5rem 2rem; border-right: none; }
+.col-right { padding: 2.5rem 2rem; }
+
+/* ── SECTION LABELS ── */
+.col-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--warm-mid);
+  border-top: 2px solid var(--ink);
+  padding-top: 0.5rem;
+  margin-bottom: 1.2rem;
+  display: block;
+}
+
+/* ── HEADLINE STYLES ── */
+.hed-xl {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+.hed-xl em { color: var(--rust); font-style: normal; }
+
+.hed-lg {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.6rem;
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+
+.hed-md {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.7rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+
+/* ── BODY COPY ── */
+.lede {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--ink);
+  margin-top: 1rem;
+}
+.body-copy {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--warm-mid);
+  margin-top: 0.7rem;
+}
+.body-copy + .body-copy { margin-top: 0.6rem; }
+
+/* ── PULL QUOTE ── */
+.pull-quote {
+  border-left: 4px solid var(--rust);
+  padding: 0.8rem 1.2rem;
+  margin: 1.8rem 0;
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.pull-quote cite {
+  display: block;
+  font-style: normal;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--warm-mid);
+  margin-top: 0.5rem;
+}
+
+/* ── STAT BLOCK ── */
+.stat-block {
+  border-top: 1px solid var(--rule-heavy);
+  border-bottom: 1px solid var(--rule-heavy);
+  padding: 1.2rem 0;
+  margin: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.stat-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+}
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.5rem;
+  line-height: 1;
+  color: var(--rust);
+}
+.stat-desc {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  line-height: 1.4;
+  color: var(--warm-mid);
+  letter-spacing: 0.03em;
+  max-width: 120px;
+}
+
+/* ── REVIEW CARD ── */
+.review {
+  border-top: 1px solid var(--rule);
+  padding: 1rem 0;
+}
+.review:first-of-type { border-top: none; }
+.review-stars {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  color: var(--rust);
+  margin-bottom: 0.3rem;
+}
+.review-text {
+  font-style: italic;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.review-byline {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--warm-mid);
+  margin-top: 0.4rem;
+}
+
+/* ── SERVICE LIST ── */
+.service-list {
+  list-style: none;
+  margin-top: 0.5rem;
+}
+.service-list li {
+  border-top: 1px solid var(--rule);
+  padding: 0.7rem 0;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.service-list li span {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--warm-mid);
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* ── AREA TAGS ── */
+.area-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+}
+.area-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border: 1px solid var(--rule-heavy);
+  padding: 0.25rem 0.6rem;
+}
+
+/* ── CTA STRIP ── */
+.cta-strip {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 4rem 3rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3rem;
+  align-items: center;
+  border-top: 4px solid var(--rust);
+}
+.cta-sub {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(244,240,230,0.5);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+.cta-strip .hed-lg { color: var(--paper); }
+.cta-strip .hed-lg em { color: var(--rust); font-style: normal; }
+.cta-note {
+  font-size: 0.82rem;
+  color: rgba(244,240,230,0.6);
+  margin-top: 0.8rem;
+  font-style: italic;
+  max-width: 400px;
+}
+.cta-right { text-align: right; flex-shrink: 0; }
+.cta-phone {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.2rem;
+  letter-spacing: 0.05em;
+  color: var(--paper);
+  text-decoration: none;
+  line-height: 1;
+  display: block;
+}
+.cta-phone:hover { color: var(--rust); }
+.cta-meta {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(244,240,230,0.45);
+  margin-top: 0.5rem;
+}
+.cta-phone-two {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  color: rgba(244,240,230,0.55);
+  margin-top: 0.4rem;
+  display: block;
+  text-align: right;
+  text-decoration: none;
+}
+.cta-phone-two:hover { color: var(--rust); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--paper);
+  border-top: 3px double var(--rule-heavy);
+  padding: 1rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.footer-copy {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  color: var(--warm-mid);
+}
+.footer-award {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  color: var(--rust);
+}
+
+/* ── HORIZONTAL RULE ── */
+.hr { border: none; border-top: 1px solid var(--rule); margin: 1.4rem 0; }
+.hr-heavy { border: none; border-top: 2px solid var(--rule-heavy); margin: 1.4rem 0; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .col-divider { display: none; }
+  .col, .col-left, .col-right { padding: 2rem 1.5rem; border: none; border-top: 1px solid var(--rule); }
+  .masthead-top { flex-direction: column; gap: 0.5rem; padding: 0.5rem 1.5rem; }
+  .masthead-title-row { padding: 1rem 1.5rem; }
+  .masthead-rule-bar { padding: 0.35rem 1.5rem; flex-wrap: wrap; }
+  .cta-strip { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+  .cta-right { text-align: left; }
+  .cta-phone-two { text-align: left; }
+  footer { padding: 1rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-top">
+    <span class="masthead-dateline">Est. 1984 &nbsp;&middot;&nbsp; Irving & Colleyville, TX &nbsp;&middot;&nbsp; Licensed Master Plumber</span>
+    <nav>
+      <ul class="masthead-nav">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="masthead-title-row">
+    <span class="masthead-kicker">Voted Best Plumber in Irving &mdash; 10 Years Running</span>
+    <h1 class="masthead-title">Mark Ondras<br>Plumbing</h1>
+    <p class="masthead-sub">Master Plumber &nbsp;&middot;&nbsp; 35 Years Experience &nbsp;&middot;&nbsp; Open 24 Hours</p>
+  </div>
+  <div class="masthead-rule-bar">
+    <span class="rule-bar-item">Fair pricing</span>
+    <span class="rule-bar-item">Honest work</span>
+    <span class="rule-bar-item">On time</span>
+    <span class="rule-bar-item">Nextdoor's top pick</span>
+    <span class="rule-bar-item">Irving Rambler Reader's Choice</span>
+    <span class="rule-bar-item">Irving-Las Colinas Chamber Award</span>
+  </div>
+</header>
+
+<!-- MAIN THREE-COLUMN EDITORIAL LAYOUT -->
+<div class="layout">
+
+  <!-- LEFT COLUMN -->
+  <div class="col col-left">
+
+    <span class="col-label">Who He Is</span>
+    <h2 class="hed-md">A Master Plumber Who Picks Up The Phone Himself</h2>
+    <p class="body-copy">Mark Ondras has spent over 35 years building something harder than a reputation &mdash; he's built trust. When you call, Mark answers. He listens to your problem, gives you a straight quote over the phone, and shows up when he says he will.</p>
+    <p class="body-copy">He's not a franchise. He's your neighbor.</p>
+
+    <div class="pull-quote">
+      "The mere fact that he was willing to swing by to show me how to drain the water heater when the time comes speaks volumes of the type of person he is."
+      <cite>&mdash; Local Guide, Google Reviews</cite>
+    </div>
+
+    <hr class="hr-heavy">
+
+    <span class="col-label">By The Numbers</span>
+    <div class="stat-block">
+      <div class="stat-row">
+        <span class="stat-num">35</span>
+        <span class="stat-desc">years as a licensed master plumber</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-num">10</span>
+        <span class="stat-desc">consecutive years voted best in Irving</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-num">24</span>
+        <span class="stat-desc">hours a day, seven days a week</span>
+      </div>
+    </div>
+
+    <hr class="hr">
+
+    <span class="col-label">Service Area</span>
+    <div class="area-list">
+      <span class="area-tag">Irving</span>
+      <span class="area-tag">Colleyville</span>
+      <span class="area-tag">Euless</span>
+      <span class="area-tag">Hurst</span>
+      <span class="area-tag">Keller</span>
+      <span class="area-tag">Southlake</span>
+      <span class="area-tag">NRH</span>
+      <span class="area-tag">Watauga</span>
+      <span class="area-tag">Grapevine</span>
+      <span class="area-tag">Flower Mound</span>
+      <span class="area-tag">Farmers Branch</span>
+      <span class="area-tag">+ Surrounding DFW</span>
+    </div>
+
+  </div>
+
+  <div class="col-divider"></div>
+
+  <!-- CENTER COLUMN -->
+  <div class="col" id="about">
+
+    <span class="col-label">The Story</span>
+    <h2 class="hed-xl">Honest Work at a <em>Fair</em> Price</h2>
+    <p class="lede">Mark Ondras started this business in 1984 with a simple idea: do good work, charge a fair price, and tell people the truth. Four decades later, that idea has made him the most recommended plumber in the Irving-Euless-Colleyville area.</p>
+    <p class="body-copy">He's won the Greater Irving-Las Colinas Chamber of Commerce Best in Irving award and the Irving Rambler's Reader's Choice. He's been recommended by hundreds of neighbors across Nextdoor. Customers who found him in the 1990s still call him today.</p>
+    <p class="body-copy">His pricing has been described time and again as half what other plumbers charge &mdash; not because he cuts corners, but because he doesn't have corporate overhead, a flashy truck wrap, or a call center between you and the person who shows up to do the work.</p>
+
+    <hr class="hr-heavy">
+
+    <span class="col-label" id="reviews">What Customers Say</span>
+
+    <div class="review">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Mark is the best master plumber ever. He is professional, honest, reliable and knowledgeable. I have used him since 2000 and will continue to do so."</p>
+      <p class="review-byline">Georgianna Wood &mdash; Google &mdash; Customer since 2000</p>
+    </div>
+
+    <div class="review">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"On time, fast, and extremely fair pricing. Best plumber in town, by far!"</p>
+      <p class="review-byline">Brady Vigil &mdash; Google &mdash; Water heater & circulating pump</p>
+    </div>
+
+    <div class="review">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"If you have been lucky enough to find Mark Ondras Plumbing, your search for an HONEST, reliable, HONEST, respectable, HONEST, fair-priced and HONEST plumber is over."</p>
+      <p class="review-byline">Verified Customer &mdash; Angi</p>
+    </div>
+
+    <div class="review">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Slab leak in the kitchen &mdash; in at 9am and out by 2:30pm. They only broke through 2 tiles. Price was nearly half of everyone else. They've got our business forever."</p>
+      <p class="review-byline">Verified Customer &mdash; Angi &mdash; Slab Leak Repair</p>
+    </div>
+
+    <div class="review">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"He fixed my hot water heater at a very reasonable price when I know others would have tried to sell me a new one."</p>
+      <p class="review-byline">Verified Customer &mdash; Angi &mdash; Water Heater</p>
+    </div>
+
+  </div>
+
+  <div class="col-divider"></div>
+
+  <!-- RIGHT COLUMN -->
+  <div class="col col-right" id="services">
+
+    <span class="col-label">Services</span>
+    <ul class="service-list">
+      <li>Water Heater Installation &amp; Repair <span>Tank &amp; Tankless</span></li>
+      <li>Hot Water Circulating Pumps <span>Same-day service</span></li>
+      <li>Slab Leak Detection &amp; Repair <span>Precision diagnosis</span></li>
+      <li>Drain &amp; Sewer Cleaning <span>Tub, main line</span></li>
+      <li>Toilet &amp; Fixture Repair <span>No upselling</span></li>
+      <li>Backflow Prevention <span>Inspection &amp; repair</span></li>
+      <li>Hose Bibbs &amp; Sill Cock Repair <span></span></li>
+      <li>Insta-Hot Dispensers <span></span></li>
+      <li>Recirculation Systems <span></span></li>
+      <li>Plumbing Inspections <span></span></li>
+    </ul>
+
+    <hr class="hr-heavy">
+
+    <span class="col-label">Awards &amp; Recognition</span>
+    <div class="review">
+      <p class="review-text" style="font-style:normal;font-size:0.85rem;">Voted Best Plumber in Irving for 10 consecutive years by the local Irving community.</p>
+    </div>
+    <div class="review">
+      <p class="review-text" style="font-style:normal;font-size:0.85rem;">Winner of the Irving Rambler's Reader's Choice Award.</p>
+    </div>
+    <div class="review">
+      <p class="review-text" style="font-style:normal;font-size:0.85rem;">Recognized by the Greater Irving-Las Colinas Chamber of Commerce Best in Irving, 2013.</p>
+    </div>
+    <div class="review">
+      <p class="review-text" style="font-style:normal;font-size:0.85rem;">Consistently the top-recommended plumber across multiple Nextdoor communities throughout DFW.</p>
+    </div>
+
+    <hr class="hr-heavy">
+
+    <span class="col-label">From the Nextdoor Community</span>
+    <div class="pull-quote" style="font-size:0.9rem;">
+      "Mark Ondras is the best around here."
+      <cite>&mdash; Euless, TX neighbor via Nextdoor</cite>
+    </div>
+    <div class="pull-quote" style="font-size:0.9rem;">
+      "Call Mark Ondras &mdash; he's a master plumber and very fair with his prices."
+      <cite>&mdash; Euless, TX neighbor via Nextdoor</cite>
+    </div>
+
+  </div>
+</div>
+
+<!-- CTA STRIP -->
+<section class="cta-strip" id="contact">
+  <div>
+    <span class="cta-sub">Get in Touch</span>
+    <h2 class="hed-lg">Ready to fix it? <em>Call or text</em> Mark directly.</h2>
+    <p class="cta-note">The fastest way to reach Mark is a text. He responds promptly, gives you a straight quote over the phone, and dispatches the same day when possible.</p>
+  </div>
+  <div class="cta-right">
+    <a href="tel:9728415870" class="cta-phone">(972) 841-5870</a>
+    <p class="cta-meta">Call or text &mdash; Mark answers personally</p>
+    <a href="tel:9722533355" class="cta-phone-two">Office: (972) 253-3355</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-copy">Mark Ondras Plumbing &amp; Sewer Service &nbsp;&middot;&nbsp; Irving &amp; Colleyville, TX &nbsp;&middot;&nbsp; Licensed &amp; Insured Since 1984 &nbsp;&middot;&nbsp; Texas State Board of Plumbing Examiners</span>
+  <span class="footer-award">Voted Best Plumber in Irving &mdash; 10 Years</span>
+</footer>
+
+</body>
+</html>
